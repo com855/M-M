@@ -1,0 +1,719 @@
+/* ===== المتغيرات الأساسية ===== */
+:root {
+    --primary: #ff5722;
+    --primary-dark: #b33e1a;
+    --primary-light: #ff8a5c;
+    --bg-dark: #0a0a0a;
+    --bg-card: #111111;
+    --bg-element: #1a1a1a;
+    --border-color: #333333;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --text-muted: #666666;
+    --shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    --glow: 0 0 20px rgba(255, 87, 34, 0.3);
+    --border-glow: 0 0 0 1px var(--primary);
+}
+
+/* ===== إعادة تعيين ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Tajawal', 'Cairo', 'Almarai', sans-serif;
+    background: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* ===== شاشة التحميل ===== */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.7s ease;
+}
+
+.splash-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.scissors-animation {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.scissors {
+    font-size: 4.5rem;
+    color: var(--primary);
+    animation: cutScissors 0.8s infinite alternate;
+    filter: drop-shadow(0 0 20px var(--primary));
+}
+
+.scissors:nth-child(2) {
+    animation-delay: 0.3s;
+}
+.scissors:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes cutScissors {
+    from { transform: rotate(-25deg) scale(1); }
+    to { transform: rotate(25deg) scale(1.15); }
+}
+
+.splash-logo {
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 40px var(--primary);
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.splash-text {
+    font-size: 2.2rem;
+    color: var(--text-primary);
+    margin-bottom: 35px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.loader-bar {
+    width: 300px;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.loader-progress {
+    width: 0%;
+    height: 100%;
+    background: var(--primary);
+    animation: loadProgress 2s linear forwards;
+    box-shadow: 0 0 25px var(--primary);
+}
+
+@keyframes loadProgress {
+    to { width: 100%; }
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.container {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border-radius: 60px;
+    padding: 40px 28px;
+    box-shadow: var(--shadow), var(--border-glow), var(--glow);
+    border: 1px solid rgba(255, 87, 34, 0.2);
+    opacity: 0;
+    transition: opacity 0.5s;
+    position: relative;
+}
+
+/* ===== قسم اللوجو ===== */
+.logo-section {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px; /* زيادة المسافة تحت اللوجو */
+}
+
+.rotating-ring {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-main {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    box-shadow: 0 0 30px var(--primary);
+    animation: rotateRing 8s linear infinite;
+}
+
+.ring-secondary {
+    position: absolute;
+    width: 115%;
+    height: 115%;
+    border-radius: 50%;
+    border: 3px dashed var(--primary);
+    opacity: 0.5;
+    animation: rotateRingReverse 7s linear infinite;
+}
+
+.ring-dotted {
+    position: absolute;
+    width: 130%;
+    height: 130%;
+    border-radius: 50%;
+    border: 2px dotted var(--primary);
+    opacity: 0.3;
+    animation: rotateRing 10s linear infinite;
+}
+
+.icons-ring {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    animation: rotateIcons 15s linear infinite;
+}
+
+.icons-ring i {
+    position: absolute;
+    color: var(--primary);
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 8px var(--primary));
+}
+
+.icons-ring i:nth-child(1) { top: 10%; left: 45%; }
+.icons-ring i:nth-child(2) { top: 45%; right: 8%; }
+.icons-ring i:nth-child(3) { bottom: 10%; left: 45%; }
+.icons-ring i:nth-child(4) { top: 45%; left: 8%; }
+.icons-ring i:nth-child(5) { top: 20%; left: 25%; }
+.icons-ring i:nth-child(6) { bottom: 20%; right: 25%; }
+
+.logo-text {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 35px var(--primary);
+    z-index: 2;
+    background: var(--bg-card);
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    box-shadow: inset 0 0 20px rgba(255, 87, 34, 0.3);
+}
+
+@keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+@keyframes rotateRingReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+}
+@keyframes rotateIcons {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== كلمة Barber Shop - منزلة بشكل مثالي ===== */
+.brand-name {
+    text-align: center;
+    margin-top: 35px;  /* مسافة كافية تحت اللوجو */
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.brand-text {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 0 20px;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+    font-family: 'Cairo', sans-serif;
+}
+
+.brand-text::before,
+.brand-text::after {
+    content: '✦';
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin: 0 15px;
+    opacity: 0.8;
+    filter: drop-shadow(0 0 5px var(--primary));
+}
+
+/* ===== قسم العنوان ===== */
+.title-section {
+    text-align: center;
+    margin: 25px 0 25px;
+}
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.line-right, .line-left {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    border-radius: 10px;
+}
+
+.line-left {
+    background: linear-gradient(-90deg, transparent, var(--primary), transparent);
+}
+
+.crown-icon {
+    color: var(--primary);
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px var(--primary));
+}
+
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    text-shadow: 0 0 15px var(--primary);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.title-sub {
+    font-size: 1.4rem;
+    color: var(--text-secondary);
+}
+
+.title-sub i {
+    color: var(--primary);
+    margin: 0 8px;
+}
+
+/* ===== بطاقة العرض ===== */
+.offer-card {
+    background: linear-gradient(145deg, var(--bg-element), #0f0f0f);
+    border: 2px solid var(--primary);
+    border-radius: 60px;
+    padding: 18px 20px;
+    margin: 25px 0;
+    box-shadow: 0 5px 0 var(--primary-dark), var(--glow);
+}
+
+.offer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.offer-icon {
+    font-size: 1.6rem;
+    filter: drop-shadow(0 0 8px var(--primary));
+}
+
+/* ===== تسمية الأقسام ===== */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 15px;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.section-label i {
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+
+/* ===== أيام الحجز ===== */
+.day-selector {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 20px;
+    flex-wrap: wrap;
+}
+
+.day-btn {
+    flex: 1;
+    min-width: 95px;
+    padding: 16px 8px;
+    background: var(--bg-element);
+    border: 2px solid var(--border-color);
+    border-radius: 60px;
+    color: var(--text-secondary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.day-btn i {
+    color: var(--primary);
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.day-btn:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 87, 34, 0.3);
+}
+
+.day-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--primary);
+    transform: translateY(-2px);
+}
+
+.day-btn.active i {
+    color: var(--bg-dark);
+}
+
+/* ===== اليوم المختار ===== */
+.selected-day-info {
+    background: var(--bg-element);
+    border: 2px solid var(--primary);
+    border-radius: 60px;
+    padding: 16px;
+    margin: 15px 0 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    box-shadow: var(--glow);
+}
+
+.selected-day-info i {
+    color: var(--primary);
+    font-size: 1.3rem;
+}
+
+/* ===== بطاقة الكود ===== */
+.code-card {
+    background: linear-gradient(145deg, #1f1f1f, #141414);
+    border-radius: 45px;
+    padding: 22px;
+    margin: 20px 0;
+    border: 3px solid var(--primary);
+    text-align: center;
+    box-shadow: 0 8px 0 var(--primary-dark), 0 0 30px rgba(255, 87, 34, 0.4);
+}
+
+.code-label {
+    color: var(--primary);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.code-value {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 20px var(--primary);
+    letter-spacing: 8px;
+    line-height: 1.2;
+}
+
+/* ===== شارة التحديث ===== */
+.update-badge {
+    background: var(--bg-element);
+    color: var(--primary);
+    padding: 16px;
+    border-radius: 60px;
+    font-size: 1rem;
+    text-align: center;
+    margin: 15px 0 20px;
+    border-right: 6px solid var(--primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.update-badge i {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== مجموعات الإدخال ===== */
+.input-group {
+    position: relative;
+    margin: 18px 0;
+}
+
+.input-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary);
+    font-size: 1.2rem;
+    z-index: 2;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 50px 18px 25px;
+    background: var(--bg-element);
+    border: 2px solid var(--border-color);
+    border-radius: 60px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ===== زر واتساب ===== */
+.whatsapp-btn {
+    width: 100%;
+    padding: 20px 25px;
+    background: var(--primary);
+    border: none;
+    border-radius: 60px;
+    color: var(--bg-dark);
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0 20px;
+    box-shadow: 0 8px 0 var(--primary-dark), 0 0 30px var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.whatsapp-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 3px 0 var(--primary-dark), 0 0 30px var(--primary);
+}
+
+.whatsapp-btn:disabled {
+    opacity: 0.5;
+    transform: none;
+    box-shadow: 0 5px 0 var(--primary-dark);
+    cursor: not-allowed;
+}
+
+.whatsapp-btn i {
+    font-size: 2rem;
+}
+
+/* ===== بطاقة الإحصائيات ===== */
+.stats-card {
+    text-align: center;
+    background: var(--bg-element);
+    border: 1px solid var(--primary);
+    border-radius: 60px;
+    padding: 15px;
+    margin: 20px 0 15px;
+}
+
+.stats-label {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+.stats-value {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--primary);
+    text-shadow: 0 0 15px var(--primary);
+    line-height: 1;
+}
+
+/* ===== التذييل ===== */
+.footer {
+    text-align: center;
+    color: var(--text-muted);
+    border-top: 2px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 15px;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.heart-icon {
+    color: var(--primary);
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== رسالة الخطأ ===== */
+.error-message {
+    background: #2a0f0f;
+    color: var(--primary);
+    padding: 16px;
+    border-radius: 60px;
+    margin: 15px 0;
+    border-right: 6px solid var(--primary);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+/* ===== رسالة التنبيه ===== */
+.alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-150px);
+    background: var(--primary);
+    color: var(--bg-dark);
+    padding: 18px 30px;
+    border-radius: 60px;
+    font-weight: 700;
+    transition: transform 0.3s;
+    z-index: 10000;
+    box-shadow: 0 8px 0 var(--primary-dark);
+    text-align: center;
+    white-space: pre-line;
+    width: 90%;
+    max-width: 400px;
+    font-size: 1rem;
+}
+
+.alert.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===== التجاوب مع الشاشات الصغيرة ===== */
+@media (max-width: 450px) {
+    .container {
+        padding: 30px 20px;
+    }
+    
+    .logo-text {
+        font-size: 3.2rem;
+        width: 90px;
+        height: 90px;
+    }
+    
+    .rotating-ring {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .brand-text {
+        font-size: 1.6rem;
+    }
+    
+    .brand-text::before,
+    .brand-text::after {
+        font-size: 1.2rem;
+        margin: 0 8px;
+    }
+    
+    .main-title {
+        font-size: 2.2rem;
+    }
+    
+    .code-value {
+        font-size: 3.5rem;
+        letter-spacing: 5px;
+    }
+    
+    .whatsapp-btn {
+        font-size: 1.3rem;
+        padding: 18px;
+    }
+    
+    .whatsapp-btn i {
+        font-size: 1.6rem;
+    }
+    
+    .splash-logo {
+        font-size: 4.5rem;
+    }
+    
+    .splash-text {
+        font-size: 1.8rem;
+    }
+    
+    .loader-bar {
+        width: 240px;
+    }
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>M&M | حجز مقاعد العيد</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - خطوط محسنة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <!-- ربط ملف CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="scissors-animation">
+                <i class="fas fa-cut scissors"></i>
+                <i class="fas fa-cut scissors"></i>
+                <i class="fas fa-cut scissors"></i>
+            </div>
+            <div class="splash-logo">M&M</div>
+            <div class="splash-text">BARBER SHOP</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container" id="mainContent">
+        <!-- اللوجو مع حلقات دوارة محسنة -->
+        <div class="logo-section">
+            <div class="logo-wrapper">
+                <div class="rotating-ring">
+                    <div class="ring-main"></div>
+                    <div class="ring-secondary"></div>
+                    <div class="ring-dotted"></div>
+                    <div class="icons-ring">
+                        <i class="fas fa-cut"></i>
+                        <i class="fas fa-cut"></i>
+                        <i class="fas fa-cut"></i>
+                        <i class="fas fa-cut"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="logo-text">M&M</div>
+                </div>
+            </div>
+            
+            <!-- كلمة Barber Shop - منزلة أكثر -->
+            <div class="brand-name">
+                <span class="brand-text">BARBER SHOP</span>
+            </div>
+        </div>
+
+        <!-- العنوان الرئيسي -->
+        <div class="title-section">
+            <div class="title-decoration">
+                <div class="line-right"></div>
+                <i class="fas fa-crown crown-icon"></i>
+                <div class="line-left"></div>
+            </div>
+            <h1 class="main-title">حجز مقعد</h1>
+            <div class="title-sub">
+                <i class="fas fa-moon"></i> كل عام وانتم بخير <i class="fas fa-star"></i>
+            </div>
+        </div>
+
+        <!-- عرض العيد -->
+        <div class="offer-card">
+            <div class="offer-content">
+                <i class="fas fa-gift offer-icon"></i>
+                <span>M&M تقدم لكم عروض العيد ... بادر بالحجز</span>
+            </div>
+        </div>
+
+        <!-- اختيار اليوم -->
+        <div class="section-label">
+            <i class="fas fa-calendar-alt"></i>
+            <span>اختر اليوم</span>
+        </div>
+        
+        <div class="day-selector">
+            <button class="day-btn" onclick="selectDay('tuesday')" id="btn-tuesday">
+                <i class="fas fa-calendar"></i> الثلاثاء
+            </button>
+            <button class="day-btn" onclick="selectDay('wednesday')" id="btn-wednesday">
+                <i class="fas fa-calendar"></i> الأربعاء
+            </button>
+            <button class="day-btn" onclick="selectDay('thursday')" id="btn-thursday">
+                <i class="fas fa-calendar"></i> الخميس
+            </button>
+        </div>
+
+        <!-- اليوم المختار -->
+        <div class="selected-day-info" id="selectedDayInfo">
+            <i class="fas fa-check-circle"></i>
+            <span id="selectedDayText"></span>
+        </div>
+
+        <!-- صندوق الكود -->
+        <div class="code-card">
+            <div class="code-label">كود الحجز</div>
+            <div class="code-value" id="currentCode">--</div>
+        </div>
+
+        <!-- رسالة التحديث -->
+        <div class="update-badge">
+            <i class="fas fa-sync-alt"></i>
+            <span>هذا الكود مستخدم - تم تحديثه تلقائياً</span>
+        </div>
+
+        <!-- رسالة الخطأ -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText"></span>
+        </div>
+
+        <!-- حقول الإدخال -->
+        <div class="input-group">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="customerName" placeholder="الاسم الكامل">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-phone input-icon"></i>
+            <input type="tel" id="customerPhone" placeholder="رقم الجوال (مثال: 01012345678)">
+        </div>
+
+        <!-- زر واتساب -->
+        <button class="whatsapp-btn" onclick="sendToWhatsApp()" id="whatsappBtn" disabled>
+            <i class="fab fa-whatsapp"></i>
+            <span>حجز عبر واتساب</span>
+        </button>
+
+        <!-- عداد الزيارات -->
+        <div class="stats-card">
+            <div class="stats-label">عدد الزوار</div>
+            <div class="stats-value" id="visitorCount">1</div>
+        </div>
+
+        <!-- التوقيع -->
+        <div class="footer">
+            <i class="fas fa-code"></i>
+            <span>تم التطوير بواسطة Eng Kareem Ahmed</span>
+            <i class="fas fa-heart heart-icon"></i>
+        </div>
+    </div>
+
+    <!-- رسالة التنبيه -->
+    <div class="alert" id="alert"></div>
+
+    <!-- ربط ملف JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
